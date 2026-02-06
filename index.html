@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Valentine for Mrs. Rathore</title>
+  <style>
+    body {
+      background: radial-gradient(circle at top, #1b1f3b, #0b0f1a);
+      color: #f5f5f5;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 70px;
+      overflow: hidden;
+    }
+    h1 { 
+      color: #ff7ab6; 
+      font-size: 28px; 
+      text-shadow: 0 0 10px rgba(255,122,182,.6); 
+      margin-bottom: 6px;
+    }
+    #line { 
+      margin-top: 6px; 
+      font-size: 18px; 
+      color: #d7dcff; 
+      min-height: 24px;
+    }
+
+    .pics {
+      display: flex;
+      justify-content: center;
+      margin: 18px 0 6px;
+    }
+    .pics img.us {
+      width: 170px;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 24px;
+      border: 3px solid rgba(255, 122, 182, 0.9);
+      box-shadow: 0 0 18px rgba(255, 122, 182, 0.6);
+      animation: floatPic 3.8s ease-in-out infinite, glow 2.2s ease-in-out infinite alternate;
+      background: #111;
+    }
+
+    @keyframes floatPic {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes glow {
+      from { box-shadow: 0 0 16px rgba(255, 122, 182, 0.6); }
+      to   { box-shadow: 0 0 28px rgba(255, 122, 182, 0.95); }
+    }
+
+    .btn {
+      padding: 12px 26px; 
+      font-size: 18px; 
+      border: none;
+      border-radius: 999px; 
+      cursor: pointer; 
+      margin: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,.35);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .btn:hover { 
+      transform: translateY(-2px) scale(1.03); 
+      box-shadow: 0 14px 30px rgba(0,0,0,.45); 
+    }
+    #yes { 
+      background: linear-gradient(135deg, #ff4da6, #ff8bd5); 
+      color: #0b0f1a; 
+    }
+    #no { 
+      background: linear-gradient(135deg, #ff6b6b, #ff3b3b); 
+      color: #0b0f1a; 
+      position: absolute; 
+    }
+
+    #msg {
+      font-size: 20px; 
+      color: #ffd1ea; 
+      margin: 26px auto 0;
+      display: none; 
+      padding: 0 16px;
+      max-width: 680px;
+      text-shadow: 0 0 8px rgba(255,122,182,.35);
+      line-height: 1.5;
+    }
+
+    .heart, .confetti {
+      position: fixed;
+      pointer-events: none;
+      animation: floatUp 4s linear forwards;
+    }
+    .heart { color: #ff6fb1; }
+    .confetti { width: 8px; height: 14px; border-radius: 2px; opacity: .9; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-900px) rotate(360deg); opacity: 0; }
+    }
+
+    #hint { font-size: 13px; color: #9aa6ff; margin-top: 6px; }
+  </style>
+</head>
+<body>
+
+  <h1>Will you be my Valentine, Mrs. Rathore? 🤍🧿</h1>
+  <div id="line"></div>
+
+  <div class="pics">
+    <!-- Rename your couple photo to us.jpg and keep it in the same folder -->
+    <img src="us.jpg" alt="Mr. & Mrs. Rathore" class="us" />
+  </div>
+
+  <button id="yes" class="btn" onclick="yesClicked()">Yes 😘</button>
+  <button id="no" class="btn" onmouseover="moveNo()">No 🙈</button>
+  <div id="hint">Tap “Yes” for a surprise 🎵</div>
+
+  <div id="msg">
+    I knew you’d choose me, Mrs. Rathore 😌❤️<br><br>
+    Because my heart already chose you a long time ago.<br><br>
+    You’re my safe place, my calm, my favorite person to fall for every day.<br><br>
+    Stay mine, let me stay yours… today, tomorrow, and in every lifetime 🧿🤍<br><br>
+    — Yours, Mr. Rathore ❤️
+  </div>
+
+  <!-- 🔊 Your Senorita song -->
+  <audio id="bgm" loop>
+    <source src="Senorita-(Mr-Jat.in).mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const lines = [
+      "Out of all the hearts in this world, mine only listens to yours 🤭❤️",
+      "If loving you is a habit, I never want to quit 😌🫶",
+      "You’re not just my Valentine, you’re my favorite feeling 🧿❤️",
+      "Every version of me chooses you, Mrs. Rathore 🤍✨"
+    ];
+    document.getElementById("line").innerText =
+      lines[Math.floor(Math.random() * lines.length)];
+
+    function moveNo() {
+      const no = document.getElementById("no");
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 140);
+      no.style.left = x + "px";
+      no.style.top = y + "px";
+    }
+
+    function yesClicked() {
+      document.getElementById("msg").style.display = "block";
+      document.getElementById("bgm").play().catch(()=>{});
+      for (let i = 0; i < 24; i++) spawnHeart();
+      for (let i = 0; i < 60; i++) spawnConfetti();
+    }
+
+    function spawnHeart() {
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.innerText = "❤️";
+      h.style.left = Math.random() * window.innerWidth + "px";
+      h.style.bottom = "-20px";
+      h.style.fontSize = (Math.random() * 20 + 16) + "px";
+      h.style.animationDuration = (Math.random() * 1.5 + 3) + "s";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 4500);
+    }
+
+    function spawnConfetti() {
+      const c = document.createElement("div");
+      c.className = "confetti";
+      c.style.left = Math.random() * window.innerWidth + "px";
+      c.style.bottom = "-20px";
+      c.style.background = ["#ff4da6","#ff8bd5","#7c9cff","#ffd166","#6ef3c5"][Math.floor(Math.random()*5)];
+      c.style.animationDuration = (Math.random() * 1.8 + 2.8) + "s";
+      c.style.transform = `rotate(${Math.random()*360}deg)`;
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 4500);
+    }
+  </script>
+
+</body>
+</html>
